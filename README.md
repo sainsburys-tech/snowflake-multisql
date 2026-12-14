@@ -18,9 +18,12 @@ PS: This library works on top of the excellent [Snowflake Promise](https://www.n
 
 ### Installation
 
-- `yarn add snowflake-multisql`  
-  or
-- `npm i snowflake-multisql`
+```sh
+npm install snowflake-multisql
+```
+
+For development, run `npm ci` to install dependencies, `npm test` to run the
+tests, and `npm run lint` and `npm run lint:eslint` to check the code.
 
 ---
 

@@ -13,7 +13,7 @@ describe("test1", () => {
 describe("checks tagsToBinds function", () => {
   let snowflake: Snowflake;
 
-  const sqlText: string =
+  const sqlText =
     "select * from {%inline1%} {%tag0%} {%tag2%} {%tag0%} {%tag4%} where {%tag2%} {%tag4%}";
   const tags: ITag[] = [
     { tag: "tag0", value: "hi" },
@@ -25,9 +25,9 @@ describe("checks tagsToBinds function", () => {
     ID: string;
     NUM: number;
     DATE: Date;
-    OBJ?: any;
+    OBJ?: { a: string; b: number; c: Date };
   };
-  const mockedResponse: any[] = [
+  const mockedResponse: Conversion[] = [
     {
       ID: "ID",
       NUM: 123,
@@ -65,7 +65,7 @@ describe("checks tagsToBinds function", () => {
     const spyProgress = sinon.spy();
     snowflake.progress.on("news", spyProgress);
 
-    const ret = await snowflake.executeAll({
+    await snowflake.executeAll({
       sqlText,
       tags,
       preview: true,
