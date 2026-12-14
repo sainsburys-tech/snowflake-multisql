@@ -24,6 +24,7 @@ npm install snowflake-multisql
 
 For development, run `npm ci` to install dependencies, `npm test` to run the
 tests, and `npm run lint` and `npm run lint:eslint` to check the code.
+Pull requests run these checks on GitHub Actions using Node.js 24.
 
 ---
 

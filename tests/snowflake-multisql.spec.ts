@@ -38,7 +38,7 @@ describe("checks tagsToBinds function", () => {
 
   beforeEach(() => {
     snowflake = new Snowflake({
-      account: "<account name>",
+      account: "test-account",
       username: "<username>",
       password: "<password>",
       database: "DEMO_DATABASE",
