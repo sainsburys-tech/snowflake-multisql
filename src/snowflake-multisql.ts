@@ -5,6 +5,7 @@ export type IExecuteAllPreview = {
   chunkText: string;
   chunkOrder: number;
   chunksTotal: number;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Preserve the existing public bind type.
   binds: any[];
 };
 
@@ -16,12 +17,14 @@ export type IExecuteAllResult<T> = IExecuteAllPreview & {
 
 export type ITag = {
   tag: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Preserve the existing public tag type.
   value: any;
   inline?: boolean;
 };
 export type IExecuteAll = {
   sqlText: string;
   tags?: ITag[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Preserve the existing public bind type.
   binds?: any[];
   preview?: boolean;
   includeResults?: boolean;
@@ -35,7 +38,6 @@ export class SnowflakeMultiSql extends Snowflake {
 
   //public replaceInlineTags(fileText: string, binds: ITag[]): string {
   private replaceInlineTags(params: IExecuteAll): IExecuteAll {
-    let text: string = params.sqlText;
     params.tags = params.tags || [];
     const inlineTags = params.tags.filter((tag) => tag.inline);
     inlineTags?.map((bind) => {
@@ -53,7 +55,7 @@ export class SnowflakeMultiSql extends Snowflake {
     const chunks = this.getChunks(params.sqlText);
     const chunksTotal = chunks.length;
     const results: IExecuteAllResult<T>[] = [];
-    let totalDuration: number = 0;
+    let totalDuration = 0;
     for (let _i = 0; _i < chunks.length; _i++) {
       if (chunks[_i].trim().length > 0) {
         const rawChunkText = chunks[_i];
@@ -98,7 +100,7 @@ export class SnowflakeMultiSql extends Snowflake {
   public tagsToBinds(
     sqlText: string,
     tags: ITag[] = []
-  ): { sqlText: string; binds: any[] } {
+  ): { sqlText: string; binds: IExecuteAllPreview["binds"] } {
     try {
       const ret = { sqlText, binds: [] };
       const rawTags = sqlText.match(/{%\w+%}/gim) || [];
@@ -110,7 +112,6 @@ export class SnowflakeMultiSql extends Snowflake {
         clean: raw.replace("%}", "").replace("{%", ""),
       }));
 
-      let _i = 0;
       sqlTextTags.forEach((textTag, _i) => {
         ret.sqlText = ret.sqlText.replace(
           textTag.raw,
